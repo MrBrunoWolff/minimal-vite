@@ -8,8 +8,8 @@
   "description": "A minimal Vite starter template with TypeScript support",
   "scripts": {
     "start": "vite",
-    "build": "tsc && vite build",
-    "typecheck": "tsc --noEmit",
+    "build": "bun check --no-script && vite build",
+    "typecheck": "bun check --no-script",
     "preview": "vite preview",
     "check": "bun run --parallel --no-exit-on-error typecheck build",
     "audit": "bun audit --audit-level=high",
@@ -46,7 +46,6 @@
   },
   "devDependencies": {
     "terser": "latest",
-    "typescript": "latest",
     "vite": "latest"
   },
   "engines": {

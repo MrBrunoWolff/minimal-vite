@@ -115,8 +115,28 @@ const createProject = async () => {
     packageJson.name = projectName;
     packageJson.version = '0.1.0';
     packageJson.private = true;
+    // npm scripts resolve Bun from node_modules/.bin, including on a fresh machine.
+    if (packageManager === 'npm') {
+      packageJson.devDependencies.bun = packageJson.packageManager.slice('bun@'.length);
+      delete packageJson.packageManager;
+      packageJson.scripts.audit = 'npm audit --audit-level=high';
+      fs.rmSync(path.join(targetDir, 'bun.lock'), { force: true });
+      fs.appendFileSync(path.join(targetDir, '.gitignore'), '\n!package-lock.json\n');
+      fs.appendFileSync(path.join(targetDir, '.npmrc'), '\nmin-release-age=3\n');
+      const ci = path.join(targetDir, '.github/workflows/ci.yml');
+      const workflow = fs.readFileSync(ci, 'utf8');
+      fs.writeFileSync(ci, workflow.replaceAll('bun install --frozen-lockfile', 'npm ci'));
+    }
     fs.writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2));
     
+    // Install dependencies
+    log.info(`Installing dependencies with ${packageManager}...`);
+    if (packageManager === 'npm') {
+      execSync('npm install', { cwd: targetDir, stdio: 'inherit' });
+    } else {
+      execSync('bun install', { cwd: targetDir, stdio: 'inherit' });
+    }
+
     // Initialize new git repository
     log.info('Initializing git repository...');
     execSync('git init', { cwd: targetDir, stdio: 'ignore' });
@@ -132,14 +152,6 @@ const createProject = async () => {
         GIT_COMMITTER_EMAIL: 'minimal-vite@example.com'
       }
     });
-    
-    // Install dependencies
-    log.info(`Installing dependencies with ${packageManager}...`);
-    if (packageManager === 'npm') {
-      execSync('npm install', { cwd: targetDir, stdio: 'inherit' });
-    } else {
-      execSync('bun install', { cwd: targetDir, stdio: 'inherit' });
-    }
     
     // Success message
     log.success(`Project ${colors.bright}${projectName}${colors.reset} created successfully!`);

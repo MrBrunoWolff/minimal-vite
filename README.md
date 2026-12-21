@@ -6,7 +6,7 @@ A starter for plain TypeScript web apps, with Vite hot reloading and no runtime 
 
 ## Quick start
 
-Use the Bun version declared in [package.json](package.json).
+Use the Bun 1.5 version declared in [package.json](package.json). When you choose npm in the scaffolder, it installs Bun locally for the package scripts. Use `npm ci` and `npm run` in that project.
 
 ```sh
 git clone https://github.com/MrBrunoWolff/minimal-vite.git
