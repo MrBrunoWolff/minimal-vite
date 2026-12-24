@@ -11,11 +11,13 @@
     "build": "bun check --no-script && vite build",
     "typecheck": "bun check --no-script",
     "preview": "vite preview",
-    "check": "bun run --parallel --no-exit-on-error typecheck build",
+    "check": "bun run --parallel --no-exit-on-error typecheck build knip lint",
     "audit": "bun audit --audit-level=high",
     "check:ci": "node scripts/quality.mjs",
     "check:code": "node scripts/quality.mjs code",
-    "check:security": "node scripts/quality.mjs security"
+    "check:security": "node scripts/quality.mjs security",
+    "lint": "bun lint --no-script --type-aware --deny-warnings bin src vite.config.ts scripts",
+    "knip": "knip --treat-config-hints-as-errors"
   },
   "bin": {
     "minimal-vite": "bin/minimal-vite.js"
@@ -46,7 +48,8 @@
   },
   "devDependencies": {
     "terser": "latest",
-    "vite": "latest"
+    "vite": "latest",
+    "knip": "6.57.0"
   },
   "engines": {
     "node": ">=24"

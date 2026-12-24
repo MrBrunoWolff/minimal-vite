@@ -30,7 +30,7 @@ Open [localhost:3000](http://localhost:3000).
 | `bun run start`    | Start the Vite development server               |
 | `bun run build`    | Type-check and build into dist/                 |
 | `bun run preview`  | Preview the production build                    |
-| `bun run check`    | Run type checking and build checks              |
+| `bun run check`    | Check types, lint, Knip and the build           |
 | `bun run audit`    | Audit dependencies                              |
 | `bun run check:ci` | Run the complete repository validation contract |
 

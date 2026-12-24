@@ -13,7 +13,7 @@ if (args.includes('--version') || args.includes('-v')) {
     const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
     console.log(`minimal-vite v${packageJson.version}`);
     process.exit(0);
-  } catch (error) {
+  } catch {
     console.log('Could not determine version');
     process.exit(1);
   }
